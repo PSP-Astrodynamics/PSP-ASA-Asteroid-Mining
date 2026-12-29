@@ -1,5 +1,15 @@
-function [deltaV] = orbit_solver(r1_vec,r2_vec)
+
+
+function [deltaV] = orbit_solver(r2_vec)
 %Original function outputs: [orbit_matrix,cost,delta_v_mag]
+
+    %Generating an R1 vector using planetEphemeris function
+    epoch = datetime('now'); % FUTURE IMPLEMENTATION: User inputs start date
+    [r1_vec,v1_vec] = planetEphemeris(juliandate(epoch), 'Sun', 'Earth', '432t');
+    earthState = [r1_vec,v1_vec]';
+    r1_vec = r1_vec(:);
+
+    disp(earthState)
 
     [char_star] = load_characteristic_values();
 
@@ -17,7 +27,7 @@ function [deltaV] = orbit_solver(r1_vec,r2_vec)
     %VE = 29.78./char_star.v; 
 
     %calculate delta V for each solution of the orbit matrix
-    [deltaV] = deltaV_ver2(r1_vec,orbit_matrix);
+    [deltaV] = deltaV_ver2(earthState,orbit_matrix);
 
 
     % 

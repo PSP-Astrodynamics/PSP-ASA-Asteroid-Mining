@@ -1,4 +1,4 @@
-function [cartesian_orbit_matrix] = deltaV_ver2(r1_vec,orbit_matrix)
+function [deltaVMatrix] = deltaV_ver2(earthState,orbit_matrix)
 %Original function outputs: [delVAmag, delVBmag, delVA, delVB]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Function Description: This function calculates the impulsive delta V
@@ -47,11 +47,11 @@ for solutionIndex = 1:size(orbit_matrix,1)
     cartesian_orbit_matrix(solutionIndex,6) = vz;
 end
 
-%Obtaining Earth's cartesian state at R1 % NEEED TO EXPLORE THIS FN THIS IS
-%SO COOL
-earthState = planetEphemeris(0, 'Sun', 'Earth', '4326', 'km');
-earthPosition = earthState(1:3) + r1_vec(:).';
-earthVelocity = earthState(4:6);
+%Subtracting Earth's velocity around the sun at the chosen Epoch 
+vx_earth = earthState(1);
+vy_earth = earthState(5);
+vz_earth = earthState(6);
 
-
+earthVelocity = [vx_earth, vy_earth, vz_earth];
+deltaVMatrix = cartesian_orbit_matrix(:,4:6) - earthVelocity;
 end

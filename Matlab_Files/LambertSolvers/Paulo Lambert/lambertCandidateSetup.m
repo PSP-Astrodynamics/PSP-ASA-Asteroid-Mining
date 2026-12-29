@@ -32,7 +32,7 @@ s = 1/2 * (r1 + r2 + c);
 
 IP_E = 365.25*24*3600;              % Period of the Earth (s)
 IP_trans = (IP_E : IP_E : n * IP_E);  % Creating a vector of Periods: Integer multiples of the Earth's Period for our cycler orbit's Periods
-
+%IP_trans = 71559050; %Period of transfer orbit for AI Generated Problem to check solver integrity: KEEP THIS LINE COMMENTED!
 
 a_trans = (mu_S*(IP_trans./(2.*pi)).^2).^(1/3); %Converting candidate Periods into candidate semi-major axes for which we will generate our orbits
 end
